@@ -29,7 +29,7 @@ an idea that Rattle implements at research scale.
 ## Zeros
 
 - **0 stars, 0 forks, 0 watchers** at the time of writing.
-- **0 outside contributors.** Every line was written by the maintainer.
+- **1 outside contributor so far.** One merged pull request (a rejected-precondition example and its test, from RamiNoodle733, disclosed as AI-prepared); every other line was written by the maintainer.
 - **0 dependents.** Nothing imports this package.
 - **0 citations**, no published paper, no course using it.
 

@@ -147,7 +147,7 @@ bench/            verification timings, and the script that renders the demo
 
 ## Status
 
-This is a teaching and comparison artifact, not production software. It is young: one author, no outside contributors yet, no users beyond the examples in this repository. `IMPACT.md` records the numbers honestly, including the ones that are zero. The coverage badge is the number measured by `pytest --cov` at the last release; `IMPACT.md` says how to reproduce it.
+This is a teaching and comparison artifact, not production software. It is young: one author, one outside contribution merged so far (a rejected-precondition example and its test), no users beyond the examples in this repository. `IMPACT.md` records the numbers honestly, including the ones that are zero. The coverage badge is the number measured by `pytest --cov` at the last release; `IMPACT.md` says how to reproduce it.
 
 Requires Python 3.10 or newer. No dependencies outside the standard library.
 
