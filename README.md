@@ -1,8 +1,10 @@
+# pcc-lab
+
+**Proof-carrying code in miniature: a tiny language, a verifier that writes every claim down as a JSON certificate, and a checker small enough to read in one sitting that verifies the certificate without trusting the verifier.**
+
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="pcc-lab: a program goes into the verifier, which writes a certificate that a small independent checker accepts" width="100%">
-
-**A tiny language, a verifier that writes every claim down as a JSON certificate,<br>and a checker small enough to read in one sitting that verifies the certificate without trusting the verifier.**
+<img src="https://raw.githubusercontent.com/simomistralii/pcc-lab/main/docs/assets/banner.svg" alt="pcc-lab: a program goes into the verifier, which writes a certificate that a small independent checker accepts" width="100%">
 
 [![tests](https://github.com/simomistralii/pcc-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/simomistralii/pcc-lab/actions/workflows/ci.yml)
 [![action self-test](https://github.com/simomistralii/pcc-lab/actions/workflows/action-selftest.yml/badge.svg)](https://github.com/simomistralii/pcc-lab/actions/workflows/action-selftest.yml)
@@ -22,7 +24,7 @@
 
 ---
 
-![pcc verify, then a tampered certificate rejected by the checker](docs/demo.gif)
+![pcc verify, then a tampered certificate rejected by the checker](https://raw.githubusercontent.com/simomistralii/pcc-lab/main/docs/demo.gif)
 
 ## At a glance
 
@@ -30,7 +32,7 @@
 | --- | --- |
 | **Input** | a program in a small imperative language with `requires`, `ensures`, `invariant` and `variant` clauses |
 | **Output** | a JSON certificate: one claim per safety obligation, each with a Farkas proof made of exact rational multipliers |
-| **Root of trust** | `pcc check`: the checker in `src/pcc/checker.py` (154 lines) and the arithmetic in `src/pcc/linear.py`, re-deriving every claim from the source |
+| **Root of trust** | `pcc check`: the checker in `src/pcc/checker.py` (154 lines) and the arithmetic in `src/pcc/linear.py`. It re-derives each listed claim and shares the claim generator with the verifier, so it checks that every listed obligation is discharged, not which obligations a program has |
 | **Not trusted** | the proof search; its output is re-checked, never believed |
 | **Footprint** | about 3,400 lines of Python, standard library only, 246 tests, 92% coverage |
 
