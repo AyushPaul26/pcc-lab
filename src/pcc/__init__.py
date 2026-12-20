@@ -21,7 +21,7 @@ from .types import typecheck
 from .vcgen import VC, FragmentError, generate
 from .verifier import Failure, VerificationResult, verify_file, verify_source
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",

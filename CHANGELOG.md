@@ -4,6 +4,26 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-20
+
+Two things that let other people use the lab, and nothing about the language.
+
+- A composite GitHub Action, `action.yml`, that installs `pcc-lab` and runs
+  `pcc verify` over the paths you name, failing the job on any claim that does
+  not go through and on any glob that matches nothing. `docs/github-action.md`
+  has a worked example workflow; `.github/workflows/action-selftest.yml` runs the
+  action twice on every push, including once on a program it must reject.
+- Editor support: a TextMate grammar for `.pcc` (comments, keywords, contract
+  clauses, types, numbers, calls) plus a VS Code manifest and language
+  configuration, in `editors/`. `editors/README.md` says how to install it and
+  what it does not do.
+- Specs for both, written before the code: `docs/specs/github-action.md` and
+  `docs/specs/editor-support.md`.
+- 240 tests, including new checks that the action's manifest matches the package
+  version, that the summary line the action parses still parses, that a broken
+  program still exits non-zero, and that every keyword in the lexer appears in
+  the grammar.
+
 ## [0.1.0] - 2026-12-19
 
 First release.

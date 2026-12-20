@@ -1,0 +1,40 @@
+{
+  "name": "pcc-lab",
+  "displayName": "pcc-lab",
+  "description": "Syntax highlighting for .pcc programs, the tiny proof-carrying code language from pcc-lab",
+  "version": "0.2.0",
+  "publisher": "simoka",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simomistralii/pcc-lab.git"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "pcc",
+        "aliases": [
+          "pcc",
+          "PCC"
+        ],
+        "extensions": [
+          ".pcc"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pcc",
+        "scopeName": "source.pcc",
+        "path": "./syntaxes/pcc.tmLanguage.json"
+      }
+    ]
+  }
+}

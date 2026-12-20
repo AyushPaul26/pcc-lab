@@ -59,7 +59,7 @@ def verify_program(
     program: Program,
     source_text: str,
     source_name: str = "<source>",
-    tool_version: str = "0.1.0",
+    tool_version: str = "0.2.0",
 ) -> VerificationResult:
     typecheck(program)
     claims = generate(program)
@@ -79,13 +79,13 @@ def verify_program(
 
 
 def verify_source(
-    source_text: str, source_name: str = "<source>", tool_version: str = "0.1.0"
+    source_text: str, source_name: str = "<source>", tool_version: str = "0.2.0"
 ) -> VerificationResult:
     program = parse_source(source_text, source_name)
     return verify_program(program, source_text, source_name, tool_version)
 
 
-def verify_file(path: str | Path, tool_version: str = "0.1.0") -> VerificationResult:
+def verify_file(path: str | Path, tool_version: str = "0.2.0") -> VerificationResult:
     p = Path(path)
     text = p.read_text(encoding="utf-8")
     program = parse_file(p)

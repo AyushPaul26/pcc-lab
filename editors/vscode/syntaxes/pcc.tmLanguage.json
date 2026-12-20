@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "pcc",
+  "scopeName": "source.pcc",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#declarations" },
+    { "include": "#contracts" },
+    { "include": "#keywords" },
+    { "include": "#array-types" },
+    { "include": "#types" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#calls" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.pcc",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.function.pcc" },
+            "2": { "name": "entity.name.function.pcc" }
+          }
+        },
+        {
+          "match": "\\b(var)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.pcc" },
+            "2": { "name": "variable.other.pcc" }
+          }
+        }
+      ]
+    },
+    "contracts": {
+      "patterns": [
+        {
+          "name": "keyword.control.contract.pcc",
+          "match": "\\b(requires|ensures|invariant|variant)\\b"
+        },
+        {
+          "name": "variable.language.result.pcc",
+          "match": "\\bresult\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.pcc",
+          "match": "\\b(if|else|while|return|assert|print)\\b"
+        },
+        {
+          "name": "constant.language.pcc",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "array-types": {
+      "patterns": [
+        {
+          "name": "storage.type.array.pcc",
+          "match": "\\b(int)\\s*(\\[)\\s*(\\d+)\\s*(\\])",
+          "captures": {
+            "1": { "name": "storage.type.pcc" },
+            "3": { "name": "constant.numeric.pcc" }
+          }
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.pcc",
+          "match": "\\b(int|bool)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.pcc",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.pcc",
+          "match": "->|<=|>=|==|!=|&&|\\|\\||[-+*/%!<>=]"
+        }
+      ]
+    },
+    "calls": {
+      "patterns": [
+        {
+          "name": "entity.name.function.call.pcc",
+          "match": "(?!(?:fn|var|if|else|while|invariant|variant|return|assert|print|requires|ensures|true|false|int|bool)\\b)\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()"
+        }
+      ]
+    }
+  }
+}

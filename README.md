@@ -115,13 +115,33 @@ Sources, read on 19 December 2026: the [Rattle repository](https://github.com/an
 
 `docs/walkthrough.md` takes `examples/walkthrough.pcc` from source to certificate to checked result, with the real output of every command and a hand-checked proof for one claim. It is the fastest way to see what a certificate actually is. `docs/language.md` is the grammar and the restrictions; `docs/certificates.md` is the format and the Farkas rule.
 
+## Use it in your CI
+
+The repository ships a composite GitHub Action. It installs `pcc-lab`, runs `pcc verify` over the `.pcc` files you name, and fails the job when a claim does not go through:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: simomistralii/pcc-lab@v0.2.0
+  id: pcc
+  with:
+    paths: proofs/*.pcc
+- run: echo "verified ${{ steps.pcc.outputs.claims }} claims"
+```
+
+`docs/github-action.md` has the worked example, the inputs and what the action deliberately does not do. The action is tested against a program it must reject, so it cannot quietly pass a broken proof.
+
+## Editor support
+
+`editors/` holds a TextMate grammar for `.pcc` and a VS Code manifest, so the files stop rendering as plain text: comments, keywords, contract clauses, types, numbers and calls. `editors/README.md` says how to install it, and says plainly that it is regular expressions, not a language server.
+
 ## Repository layout
 
 ```
 src/pcc/          the language, the verifier, the checker, the compiler, the machine
 examples/         programs that verify, and programs rejected on purpose
-tests/            229 tests: parsers, provers, checkers, the machine, the CLI
-docs/             language, certificates, trusted base, walkthrough, comparison, demo.gif
+tests/            240 tests: parsers, provers, checkers, the machine, the CLI
+docs/             language, certificates, trusted base, walkthrough, comparison, demo.gif, CI and specs
+editors/          TextMate grammar and a VS Code manifest for .pcc files
 bench/            verification timings, and the script that renders the demo
 ```
 

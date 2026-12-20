@@ -1,0 +1,84 @@
+name: pcc verify
+description: Verify .pcc programs with pcc-lab and fail the job when a claim does not go through
+author: Simo Ka
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  paths:
+    description: Space separated list of files or globs to verify.
+    required: false
+    default: examples/*.pcc
+  version:
+    description: pcc-lab version to install from PyPI, or "local" to install the checked out repository.
+    required: false
+    default: 0.2.0
+  python-version:
+    description: Python version used by the action.
+    required: false
+    default: "3.12"
+  extra-args:
+    description: Extra arguments passed to pcc verify.
+    required: false
+    default: ""
+
+outputs:
+  claims:
+    description: Total claims verified across every file.
+    value: ${{ steps.verify.outputs.claims }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install pcc-lab
+      shell: bash
+      run: |
+        if [ "${{ inputs.version }}" = "local" ]; then
+          python -m pip install --quiet .
+        else
+          python -m pip install --quiet "pcc-lab==${{ inputs.version }}"
+        fi
+
+    - name: Verify
+      id: verify
+      shell: bash
+      env:
+        PCC_PATHS: ${{ inputs.paths }}
+        PCC_EXTRA_ARGS: ${{ inputs.extra-args }}
+      run: |
+        set -uo pipefail
+        total=0
+        failed=0
+        matched=0
+        # Unquoted on purpose: the caller passes a space separated list, and the
+        # shell is what expands the globs in it.
+        for f in $PCC_PATHS; do
+          matched=$((matched + 1))
+          cert="$(mktemp --suffix=.cert.json)"
+          if out=$(pcc verify "$f" -o "$cert" $PCC_EXTRA_ARGS 2>&1); then
+            n=$(printf '%s\n' "$out" | sed -n 's/^verified \([0-9]\+\) claims.*/\1/p' | head -1)
+            n=${n:-0}
+            total=$((total + n))
+            echo "ok: $f ($n claims)"
+          else
+            printf '%s\n' "$out"
+            echo "::error file=$f::pcc verify failed for $f"
+            failed=1
+          fi
+          rm -f "$cert"
+        done
+        if [ "$matched" -eq 0 ]; then
+          echo "::error::no files matched: $PCC_PATHS"
+          exit 1
+        fi
+        echo "claims=$total" >> "$GITHUB_OUTPUT"
+        if [ "$failed" -ne 0 ]; then
+          echo "::error::$failed file(s) did not verify"
+          exit 1
+        fi

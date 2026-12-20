@@ -1,0 +1,39 @@
+name: action self-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verifies-a-good-example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the action on two examples that should verify
+        id: verify
+        uses: ./
+        with:
+          version: local
+          paths: examples/walkthrough.pcc examples/clamp.pcc
+      - name: The action reports claims
+        run: |
+          echo "claims=${{ steps.verify.outputs.claims }}"
+          test "${{ steps.verify.outputs.claims }}" -ge 1
+
+  fails-on-a-broken-example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the action on a program that must be rejected
+        id: verify
+        continue-on-error: true
+        uses: ./
+        with:
+          version: local
+          paths: examples/invalid/out_of_bounds.pcc
+      - name: The action must have failed
+        if: steps.verify.outcome != 'failure'
+        run: |
+          echo "::error::the action passed a program it should have rejected"
+          exit 1
