@@ -4,6 +4,30 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-21
+
+A soundness fix, and the tests that found it. No change to the language or the
+certificate format.
+
+- **The checker no longer accepts a replay proof for an arithmetic claim.** Before
+  this, a certificate whose claims all carried `{"rule": "replay", "verdict":
+  "pass"}` was accepted for any program the checker could regenerate claims for,
+  including programs the verifier rejects. On 0.2.0, a forged certificate for
+  `examples/invalid/out_of_bounds.pcc` verified; on this version it is refused
+  with "an arithmetic claim needs a Farkas proof, not a replay". This is the one
+  failure mode `IMPACT.md` says matters, and it was found by a new end-to-end
+  test suite rather than by review.
+- Multipliers are parsed against a strict `p` or `p/q` pattern with a length
+  limit, so an exponent such as `1e999999999` is refused before `Fraction` is
+  asked to expand it.
+- Malformed certificates no longer crash or hang; unwritable and non-UTF-8 files
+  produce diagnostics instead of tracebacks; `pcc run` no longer runs a function
+  on zeros when `--args` is missing; the GitHub Action says clearly when a glob
+  matches nothing.
+- `tests/test_e2e.py` runs the workflows a user runs, as separate processes,
+  including the action's verify step, forged and malformed certificates, and the
+  README's own output.
+
 ## [Unreleased]
 
 End-to-end tests, and the bugs they found. No change to the language or the
