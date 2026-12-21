@@ -208,6 +208,14 @@ editors/          TextMate grammar and a VS Code manifest for .pcc files
 bench/            verification timings, and the script that renders the demo
 ```
 
+## A soundness bug this project had, and fixed
+
+Version 0.2.0 accepted a replay proof for an arithmetic claim. A certificate whose claims all carried `{"rule": "replay", "verdict": "pass"}` verified for any program the checker could regenerate claims for, including programs the verifier rejects: a forged certificate for `examples/invalid/out_of_bounds.pcc` passed `pcc check` on 0.2.0 with "11 claim(s) verified".
+
+That is the one failure mode `IMPACT.md` calls the only one that matters, a checker accepting a false claim. It was found by an end-to-end test suite rather than by review, and it survived every unit test that existed at the time. 0.2.1 refuses it: only claims with no goal may be replayed.
+
+It is written down here rather than quietly fixed, because a verification project that hides the one bug that matters has no standing to make any other claim. If you ran 0.2.0, certificates it accepted are not evidence of anything; re-verify on 0.2.1 or later.
+
 ## Status
 
 This is a teaching and comparison artifact, not production software. It is young: one author, one outside contribution merged so far (a rejected-precondition example and its test), no users beyond the examples in this repository. `IMPACT.md` records the numbers honestly, including the ones that are zero. The coverage badge is the number measured by `pytest --cov` at the last release; `IMPACT.md` says how to reproduce it.

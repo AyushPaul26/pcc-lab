@@ -36,6 +36,17 @@ an idea that Rattle implements at research scale.
 
 Those zeros are the true state and they are not going to be edited out later.
 
+## Soundness history
+
+| Version | What was wrong | Status |
+| --- | --- | --- |
+| 0.2.0 | `pcc check` accepted a replay proof for an arithmetic claim, so a certificate made entirely of replay entries verified for programs the verifier rejects | fixed in 0.2.1, which refuses a replay proof for any claim with a goal |
+
+Found by the end-to-end suite, not by review. Recorded here because the only
+failure mode that matters for a checker is accepting a false claim, and a
+project that lists that bug as a fixed issue is more credible than one that
+never mentions it.
+
 ## What has not been reviewed
 
 No outside person has reviewed the verifier, the checker, the prover or the
