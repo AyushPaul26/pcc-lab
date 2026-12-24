@@ -143,3 +143,50 @@ def test_unknown_command_is_a_usage_error():
     with pytest.raises(SystemExit) as exc:
         main(["nonsense"])
     assert exc.value.code == 2
+
+
+def test_run_json_contains_program_output(capsys):
+    code = main(["run", str(EXAMPLES / "sum.pcc"), "--json"])
+    captured = capsys.readouterr()
+    assert code == 0
+    payload = json.loads(captured.out)
+    assert set(payload) == {"value", "steps", "output"}
+    assert payload["value"] == 10
+    assert payload["output"] == ["10"]
+    assert isinstance(payload["steps"], int)
+    assert payload["steps"] > 0
+    assert captured.err == ""
+    assert main(["run", str(EXAMPLES / "sum.pcc")]) == 0
+    assert capsys.readouterr().out == f'10\nreturned 10 after {payload["steps"]} steps\n'
+
+
+def test_run_json_without_prints(capsys):
+    assert main(
+        ["run", str(EXAMPLES / "gcd.pcc"), "--entry", "gcd", "--args", "12,18", "--json"]
+    ) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["value"] == 6
+    assert payload["output"] == []
+
+
+def test_run_json_trap_discards_partial_stdout(tmp_path, capsys):
+    path = tmp_path / "trap.pcc"
+    path.write_text("fn main() -> int { print(7); var b: int = 0; return 10 / b; }")
+    assert main(["run", str(path), "--json"]) == 1
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
+    assert set(payload) == {"error"}
+    assert "division by zero" in payload["error"]
+    assert captured.err == ""
+
+    assert main(["run", str(path)]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == "7\n"
+    assert "division by zero" in captured.err
+
+
+def test_run_json_missing_file_preserves_input_error(tmp_path, capsys):
+    assert main(["run", str(tmp_path / "missing.pcc"), "--json"]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "cannot read" in captured.err

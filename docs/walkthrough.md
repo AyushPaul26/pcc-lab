@@ -146,6 +146,16 @@ $ pcc run examples/walkthrough.pcc
 returned 4 after 71 steps
 ```
 
+To consume the result from a script, pass `--json`. Stdout contains one JSON
+object with the return value, step count and the program's printed lines
+(`output`). Runtime traps produce an object with an `error` string and exit 1;
+input errors still use stderr and exit 2.
+
+```console
+$ pcc run examples/walkthrough.pcc --json
+{"value": 4, "steps": 71, "output": []}
+```
+
 Because the certificate covers the array access, the compiled program can drop
 the bounds check:
 

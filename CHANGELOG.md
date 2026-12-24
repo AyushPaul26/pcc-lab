@@ -30,6 +30,9 @@ certificate format.
 
 ## [Unreleased]
 
+- `pcc run --json` emits the return value, step count and program output in one
+  JSON object. Runtime traps emit an error object and still exit 1.
+
 End-to-end tests, and the bugs they found. No change to the language or the
 certificate format; the checker now accepts less.
 
